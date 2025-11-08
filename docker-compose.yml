@@ -1,0 +1,16 @@
+services:
+  claude-dev:
+    build:
+      context: .
+      args:
+        API_KEY: ${API_KEY}
+    container_name: claude-dev
+    environment:
+      - API_KEY=${API_KEY}
+    env_file:
+      - .env
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
